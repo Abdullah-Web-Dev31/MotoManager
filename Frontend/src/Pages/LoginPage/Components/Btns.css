@@ -1,0 +1,49 @@
+.login-btn {
+  width: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  color: white;
+  margin: 0.5rem;
+  background-image: linear-gradient(to top, #e87520, #bd8d6c);
+  outline: none;
+  border: none;
+  border-radius: 19px;
+  transition: all 0.4s;
+  cursor: pointer;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  gap: 10px;
+}
+
+.login-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 1px 2px 1px #bd8d6c;
+}
+
+.Create-new-btn {
+  width: 70%;
+  height: 50px;
+  background-color: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  border: 1px solid #e87520;
+  border-radius: 19px;
+  transition: all 0.4s;
+  cursor: pointer;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0.5rem;
+  color: white;
+  gap: 10px;
+}
+
+.Create-new-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 1px 2px 1px #443a33;
+}
