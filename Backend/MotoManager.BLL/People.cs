@@ -30,6 +30,24 @@ namespace MotoManager.BLL
         /// </summary>
         public PersonDTO PersonDTO { get { return new PersonDTO(this.PersonID, this.FirstName, this.LastName, this.PhoneNumber); } }
 
+        protected People (int personID, string firstName, string lastName, string phoneNumber)
+        {
+            PersonID = personID;
+            
+            FirstName = firstName;
+            LastName = lastName;
+            PhoneNumber = phoneNumber;
+        }
+        public People( string firstName, string lastName, string phoneNumber)
+        {
+          
+            FirstName = firstName;
+            LastName = lastName;
+            PhoneNumber = phoneNumber;
+        }
+
+        protected People() { }
+
         private People (PersonDTO personDTO)
         {
             PersonID = personDTO.PersonID;
