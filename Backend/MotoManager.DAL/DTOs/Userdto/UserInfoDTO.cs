@@ -18,7 +18,7 @@ namespace MotoManager.DAL.DTOs.Userdto
         public string UserName { get; set; }
         public int PersonID { get; set; }
 
-        DateTime CreatedAt { get; set; }
+       public DateTime CreatedAt { get; set; }
 
         
         public string Email { get; set; }
