@@ -43,6 +43,7 @@ namespace MotoManager.DAL.DTOs
             {
                 throw new Exception("An error occurd while adding user", ex);
             }
+            return -1;
         }
 
 
@@ -52,7 +53,7 @@ namespace MotoManager.DAL.DTOs
             {
                 using (SqlConnection conn = ConnectionSettings._GetConnection())
                 {
-                    using (SqlCommand cmd = new SqlCommand("[Usr_SP_AddNewUserFromDashboard]", conn))
+                    using (SqlCommand cmd = new SqlCommand("[Usr_SP_AddNewUserOnline]", conn))
                     {
                         await conn.OpenAsync();
                         cmd.CommandType = System.Data.CommandType.StoredProcedure;
@@ -371,10 +372,39 @@ namespace MotoManager.DAL.DTOs
             }
             catch (Exception ex)
             {
-                throw new Exception("An error occurred while checking on email.", ex);
+                throw new Exception("An error occurred while checking on Username.", ex);
             }
         }
 
+        
+
+
+            public static async Task<bool> DoseMatchPassword( int UserID,string Password)
+        {
+            try
+            {
+                using (SqlConnection connection = ConnectionSettings._GetConnection())
+                {
+                    using (SqlCommand command = new SqlCommand("[Usr_SP_DoseMatchTheCureentPassword]", connection))
+                    {
+                        command.CommandType = CommandType.StoredProcedure;
+
+                        await connection.OpenAsync();
+
+                        command.Parameters.AddWithValue("@Passwordhash", Password);
+                        command.Parameters.AddWithValue("@UserID", UserID);
+
+                        object? result = await command.ExecuteScalarAsync();
+
+                        return result != null && Convert.ToInt32(result) == 1;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while checking on Password.", ex);
+            }
+        }
 
         public static async Task<bool> IsUserAdmin(int UserID)
         {
@@ -588,6 +618,64 @@ namespace MotoManager.DAL.DTOs
             }
         }
 
+
+        public static async Task<UserOfflineDTO?> GetUserByIDForDashord(int UserID)
+        {
+            try
+            {
+                using (SqlConnection connection = ConnectionSettings._GetConnection())
+                {
+                    using (SqlCommand cmd = new SqlCommand("Usr_SP_GetUserByIDForDashord", connection))
+                    {
+                        await connection.OpenAsync();
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@UserID", UserID);
+                        using (SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                return new UserOfflineDTO(userID: reader.GetInt32(0), personID: reader.GetInt32(1), fullName: reader.GetString(2), phoneNumber: reader.GetString(3));
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message, ex);
+            }
+            return null;
+        }
+
+        public static async Task<string?> GetCurrentPassword(int userID)
+        {
+            try
+            {
+                using (SqlConnection con = ConnectionSettings._GetConnection())
+                {
+                    using (SqlCommand cmd = new SqlCommand("Usr_SP_GetCureentPassword", con))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userID;
+
+                        await con.OpenAsync();
+
+                        object? result = await cmd.ExecuteScalarAsync();
+
+                        if (result == null || result == DBNull.Value)
+                            return null;
+
+                        return Convert.ToString(result);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error occurred while getting current password.", ex);
+            }
+        }
 
     }
 }
