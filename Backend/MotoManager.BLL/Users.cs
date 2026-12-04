@@ -104,6 +104,16 @@ namespace MotoManager.BLL
 
         public enMode _Mode { get; set; }
 
+
+        public static async Task<UserForPersonInfoDTO?> GetUserByUserIdWithPersonInfo(int UserID)
+        => await UsersData.GetUserByUserIdWithPersonInfo(UserID);
+
+        public static async Task<UserForPersonInfoDTO?> GetUserByPersonIdWithPersonInfo(int PersonID)
+        => await UsersData.GetUserByPersonIdWithPersonInfo(PersonID);
+
+        public static async Task<UserForPersonInfoDTO?> GetUserByUsername(string Username)
+        =>await UsersData.GetUserByUsername(Username);
+
         public static async Task<List<UserOfflineDTO>> GetAllUserWhereHasntAccount()
         => await UsersData.GetAllUserWhereHasntAccount();
 
@@ -131,7 +141,7 @@ namespace MotoManager.BLL
         }
         private async Task<bool> _AddNewFromOnline()
         {
-            AddUserDTO userDTO = new AddUserDTO(0,base.FirstName,base.LastName,base.PhoneNumber,this.UserName,this.PasswordHash,this.Email);
+            AddUserDTO userDTO = new AddUserDTO(0,base.FirstName,base.LastName,base.PhoneNumber,this.UserName,BCrypt.Net.BCrypt.HashPassword(this.PasswordHash),this.Email);
             this.UserID = await UsersData.AddNewUserOnline(userDTO);
             this._Mode = enMode.Update;
             return this.UserID != -1;
@@ -162,6 +172,15 @@ namespace MotoManager.BLL
         {
             return _Mode == enMode.AddNewFromDashord ? await _AddNewFromDashhord() : _Mode == enMode.AddNewFromOnline ? await _AddNewFromOnline() : false;
         }
+
+
+        public static async Task<UserOfflineDTO?> GetUserByIDForDashord(int UserID)
+        => await UsersData.GetUserByIDForDashord(UserID);
+        public static async Task<bool> DoseMatchPassword(int UserID,string Password)
+        => await UsersData.DoseMatchPassword(UserID,Password);
+
+        public static async Task<string?> GetCurrentPassword(int userID)
+        => await UsersData.GetCurrentPassword(userID);
 
     }
 }
