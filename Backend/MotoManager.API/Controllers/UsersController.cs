@@ -319,13 +319,13 @@ namespace MotoManager.API.Controllers
             return StatusCode(500, "Server error");
         }
 
-        [HttpGet("DoseMatchPassword/{UserID}/{CureentPassword}/{NewPassword}",Name = "DoseMatchPassword")]
+        [HttpGet("ChangePassword/{UserID}/{CureentPassword}/{NewPassword}",Name = "ChangePassword")]
         public async Task<ActionResult<bool>>ChangePassword(int UserID,string CureentPassword, string NewPassword)
         {
             if (UserID <= 0 || string.IsNullOrWhiteSpace(CureentPassword))
                 return BadRequest("Inputs shouldnt be empty or less than zero");
 
-            Console.WriteLine(await Users.GetCurrentPassword(UserID));
+            
 
             if (! BCrypt.Net.BCrypt.Verify( CureentPassword,await Users.GetCurrentPassword(UserID)))
             {
