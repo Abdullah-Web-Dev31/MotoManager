@@ -12,9 +12,9 @@ namespace MotoManager.DAL.DTOs.EngineTypesdto
         public int EngineTypeID { get; set; }
         public string EngineTypeName { get; set; }
 
-        public EngineDTO(int enginttypeID,string engineTypeName)
+        public EngineDTO(int engineTypeID,string engineTypeName)
         {
-            this.EngineTypeID = enginttypeID;
+            this.EngineTypeID = engineTypeID;
             this.EngineTypeName = engineTypeName;
         }
     }

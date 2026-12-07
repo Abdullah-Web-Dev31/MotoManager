@@ -30,7 +30,7 @@ namespace MotoManager.DAL
                         {
                             if (await reader.ReadAsync())
                             {
-                                return new EngineDTO(enginttypeID: reader.GetInt32(0), engineTypeName: reader.GetString(1));
+                                return new EngineDTO(engineTypeID: reader.GetInt32(0), engineTypeName: reader.GetString(1));
                             }
                         }
                     }
@@ -61,7 +61,7 @@ namespace MotoManager.DAL
                         {
                             if (await reader.ReadAsync())
                             {
-                                return new EngineDTO(enginttypeID: reader.GetInt32(0), engineTypeName: reader.GetString(1));
+                                return new EngineDTO(engineTypeID: reader.GetInt32(0), engineTypeName: reader.GetString(1));
                             }
                         }
                     }
@@ -200,7 +200,7 @@ namespace MotoManager.DAL
                         {
                             while (await reader.ReadAsync())
                             {
-                                Enginedto.Add(new EngineDTO(enginttypeID: reader.GetInt32(0), engineTypeName: reader.GetString(1)));
+                                Enginedto.Add(new EngineDTO(engineTypeID: reader.GetInt32(0), engineTypeName: reader.GetString(1)));
                             }
                         }
                     }
