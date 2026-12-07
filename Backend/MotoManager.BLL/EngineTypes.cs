@@ -59,7 +59,7 @@ namespace MotoManager.BLL
         public static async Task<bool> IsEngineExistsByID(int engineTypeID)
        => await EngineTypesData.IsEngineExistsByID(engineTypeID);
 
-        public static async Task<bool> IsFuelTypeExistsByName(string engineTypeName)
+        public static async Task<bool> IsEngineExistsByName(string engineTypeName)
         => await EngineTypesData.IsEngineExistsByName(engineTypeName);
 
         private async Task<bool> _Update()
