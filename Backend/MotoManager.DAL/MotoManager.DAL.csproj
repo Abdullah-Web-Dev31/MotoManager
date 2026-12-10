@@ -10,4 +10,10 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOs\MotorcycleModelsdto\MotorcycleModelDetailsdto\" />
+    <Folder Include="DTOs\MotorcycleModelsdto\MotorcycleModelCreatedto\" />
+    <Folder Include="DTOs\MotorcycleModelsdto\MotorcycleModelUpdatedto\" />
+  </ItemGroup>
+
 </Project>
