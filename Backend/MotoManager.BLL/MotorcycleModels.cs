@@ -8,7 +8,7 @@ namespace MotoManager.BLL
 {
     public class MotorcycleModels
     {
-
+        
 
         public int MotorcycleModelID { get; set; }
         public string Brand { get; set; }
