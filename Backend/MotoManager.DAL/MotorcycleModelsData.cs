@@ -1,0 +1,53 @@
+﻿using Microsoft.Data.SqlClient;
+using MotoManager.DAL.DTOs.MotorcycleModelsdto.MotorcycleModelCarddto;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MotoManager.DAL
+{
+    public static  class MotorcycleModelsData
+    {
+
+        public static async Task<MotorcycleModelCard1DTO> GetInfoForMainMotoModel(int MotorcycleModelID)
+        {
+            try
+            {
+                using (SqlConnection conn = ConnectionSettings._GetConnection())
+                {
+                    using(SqlCommand cmd = new SqlCommand("MotoModel_SP_GetInfoModelByModelID_Card1", conn))
+                    {
+                            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@MotorcycleModelID", MotorcycleModelID);
+                        await conn.OpenAsync();
+
+                        using (SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                return new MotorcycleModelCard1DTO(motorcycleModelID: reader.GetInt32(0),
+                                                                    brand: reader.GetString(1),
+                                                                    modelName: reader.GetString(2),
+                                                                    modelYear: reader.GetInt16(3),
+                                                                    categoryName: reader.GetString(4),
+                                                                    engineCapacityCC: reader.GetInt32(5),
+                                                                    basePrice: reader.GetDecimal(6),
+                                                                    isAvailable: reader.GetBoolean(7));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("An erro occurd while retriving info for model", e);
+            }
+
+            return null;
+
+        }
+
+    }
+}
