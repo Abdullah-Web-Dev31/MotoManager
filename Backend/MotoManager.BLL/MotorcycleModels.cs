@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MotoManager.DAL;
+using MotoManager.DAL.DTOs.MotorcycleModelsdto.MotorcycleModelCarddto;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -38,6 +40,9 @@ namespace MotoManager.BLL
         public int InstrumentDisplayTypeID { get; set; }
         public bool TractionControl { get; set; }
         public decimal BasePrice { get; set; }
+
+        public static async Task<MotorcycleModelCard1DTO> GetInfoForMainMotoModel(int MotorcycleModelID)
+        => await MotorcycleModelsData.GetInfoForMainMotoModel(MotorcycleModelID);
 
 
     }
