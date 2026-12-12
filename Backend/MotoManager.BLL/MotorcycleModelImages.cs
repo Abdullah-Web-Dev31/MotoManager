@@ -41,6 +41,16 @@ namespace MotoManager.BLL
             return null;
         }
 
+        public static async Task<MotorcycleModelImages?> FindMainImage(int MotorcycleModelID,byte ImageAsc)
+        {
+            MotorcycleModelImagesDTO? data = await MotorcycleModelImagesData.GetImageWithModelIDAndImageAsc(MotorcycleModelID,ImageAsc);
+            if (data != null)
+            {
+                return new MotorcycleModelImages(data);
+            }
+            return null;
+        }
+
         public static async Task<List<MotorcycleModelImagesDTO?>> GetAllImagesWithModelID(int MotorcycleModelID)
         => await MotorcycleModelImagesData.GetAllImagesWithModelID(MotorcycleModelID);
     }
