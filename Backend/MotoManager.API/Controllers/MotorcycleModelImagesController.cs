@@ -30,6 +30,29 @@ namespace MotoManager.API.Controllers
             }
         }
 
+        [HttpGet("GetImagesByModelIDAndImageAsc/{MotorcycleModelID}/{ImageAsc}", Name = "GetImagesByModelIDAndImageAsc")]
+        public async Task<ActionResult> GetMainImagesByModelIDAndImageAsc(int MotorcycleModelID,byte ImageAsc)
+        {
+            if (MotorcycleModelID <= 0||ImageAsc<=0)
+            {
+                return BadRequest("Invalid MotorcycleModelID/ImageAsc. It must be a positive integer.");
+            }
+            try
+            {
+                var mainImage = await BLL.MotorcycleModelImages.FindMainImage(MotorcycleModelID,ImageAsc);
+                if (mainImage == null || mainImage.ImageSource == null)
+                {
+                    return NotFound($"No  image found for MotorcycleModelID/ImageAsc {MotorcycleModelID} / {ImageAsc}.");
+                }
+                return File(mainImage.ImageSource, mainImage.ContentTypeName);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+
         [HttpGet("GetAllImagesByModelID/{motorcycleModelID:int}",Name = "GetAllImagesByModelID")]
         public async Task<IActionResult> GetAllImagesByModelID(int motorcycleModelID)
         {
