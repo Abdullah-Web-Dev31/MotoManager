@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Text;
 
 namespace MotoManager.API.Controllers
 {
@@ -7,8 +8,8 @@ namespace MotoManager.API.Controllers
     [ApiController]
     public class MotorcycleModelImagesController : ControllerBase
     {
-        [HttpGet("GetMainVehicleImageByModelID/{MotorcycleModelID}",Name = "GetMainVehicleImageByModelID")]
-        public async Task<ActionResult> GetMainVehicleImageByModelID(int MotorcycleModelID)
+        [HttpGet("GetMainImagesByModelID/{MotorcycleModelID}", Name = "GetMainImagesByModelID")]
+        public async Task<ActionResult> GetMainImagesByModelID(int MotorcycleModelID)
         {
             if(MotorcycleModelID<=0)
             {
@@ -28,5 +29,38 @@ namespace MotoManager.API.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+
+        [HttpGet("GetAllImagesByModelID/{motorcycleModelID:int}",Name = "GetAllImagesByModelID")]
+        public async Task<IActionResult> GetAllImagesByModelID(int motorcycleModelID)
+        {
+            if (motorcycleModelID <= 0)
+                return BadRequest("Invalid MotorcycleModelID.");
+
+            try
+            {
+                var images = await BLL.MotorcycleModelImages
+                    .GetAllImagesWithModelID(motorcycleModelID);
+
+                if (images == null || images.Count == 0)
+                    return NotFound($"No images found for MotorcycleModelID {motorcycleModelID}.");
+
+                var result = images.Select(image => new
+                {
+                    image.MotorcycleModelImageID,
+                    image.MotorcycleModelID,
+                    image.ImageAsc,
+                    image.ContentTypeID,
+                    image.ContentTypeName,
+                    Image = Convert.ToBase64String(image.ImageSouce!)
+                });
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
     }
 }
