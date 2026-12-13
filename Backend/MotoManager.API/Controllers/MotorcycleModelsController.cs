@@ -16,7 +16,7 @@ namespace MotoManager.API.Controllers
             try
             {
                 var modelInfo = await BLL.MotorcycleModels.GetInfoForMainMotoModel(MotorcycleModelID);
-                if (modelInfo == null)
+                if (modelInfo == null || !modelInfo.Any())
                 {
                     return NotFound($"Motorcycle model with ID {MotorcycleModelID} not found.");
                 }
@@ -38,7 +38,7 @@ namespace MotoManager.API.Controllers
             try
             {
                 var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModel();
-                if (modelInfo == null)
+                if (modelInfo == null || !modelInfo.Any())
                 {
                     return NotFound($"Motorcycle model  not found.");
                 }
@@ -63,7 +63,7 @@ namespace MotoManager.API.Controllers
             try
             {
                 var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModelByCategoryName(CategoryName);
-                if (modelInfo == null)
+                if (modelInfo == null || !modelInfo.Any())
                 {
                     return NotFound($"Motorcycle model  not found with {CategoryName}.");
                 }
@@ -85,7 +85,7 @@ namespace MotoManager.API.Controllers
             try
             {
                 var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModelByBrand(Brand);
-                if (modelInfo == null)
+                if (modelInfo == null || !modelInfo.Any())
                 {
                     return NotFound($"Motorcycle model  not found with {Brand}.");
                 }
@@ -99,5 +99,52 @@ namespace MotoManager.API.Controllers
 
 
         }
+
+
+        [HttpGet("GetAllMotoModelForMainCard1ByModelName/{ModelName}", Name = "GetAllMotoModelForMainCard1ByModelName")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> GetAllMotoModelForMainCard1ByModelName(string ModelName)
+        {
+            try
+            {
+                var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModelByModelName(ModelName);
+                if (modelInfo == null || !modelInfo.Any())
+                {
+                    return NotFound($"Motorcycle model  not found with {ModelName}.");
+                }
+                return Ok(modelInfo);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception (ex) here if needed
+                return BadRequest($"An error occurred while retrieving the motorcycle model information: {ex.Message}");
+            }
+        }
+
+
+        [HttpGet("GetAllMotoModelForMainCard1ByFuelTypeName/{FuelTypeName}", Name = "GetAllMotoModelForMainCard1ByFuelTypeName")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> GetAllMotoModelForMainCard1ByFuelTypeName(string FuelTypeName)
+        {
+            try
+            {
+                var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModelByFuelTypeName(FuelTypeName);
+                if (modelInfo == null||!modelInfo.Any())
+                {
+                    return NotFound($"Motorcycle model  not found with {FuelTypeName}.");
+                }
+                return Ok(modelInfo);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception (ex) here if needed
+                return BadRequest($"An error occurred while retrieving the motorcycle model information: {ex.Message}");
+            }
+        }
+
     }
 }

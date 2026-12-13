@@ -54,5 +54,11 @@ namespace MotoManager.BLL
         public static async Task<List<MotorcycleModelCard1DTO>> GetInfoFor_All_MainMotoModelByBrand(string Brand)
         => await MotorcycleModelsData.GetInfoFor_All_MainMotoModelByBrand(Brand);
 
+        public static async Task<List<MotorcycleModelCard1DTO>> GetInfoFor_All_MainMotoModelByModelName(string ModelName)
+        => await MotorcycleModelsData.GetInfoFor_All_MainMotoModelByModelName(ModelName);
+
+        public static async Task<List<MotorcycleModelCard1DTO>> GetInfoFor_All_MainMotoModelByFuelTypeName(string FuelTypeName)
+        => await MotorcycleModelsData.GetInfoFor_All_MainMotoModelByFuelTypeName(FuelTypeName);
+
     }
 }
