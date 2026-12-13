@@ -29,5 +29,28 @@ namespace MotoManager.API.Controllers
             }
         }
 
+        [HttpGet("GetAllMotoModelForMainCard1", Name = "GetAllMotoModelForMainCard1")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> GetAllMotoModelForMainCard1()
+        {
+            try
+            {
+                var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModel();
+                if (modelInfo == null)
+                {
+                    return NotFound($"Motorcycle model  not found.");
+                }
+                return Ok(modelInfo);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception (ex) here if needed
+                return BadRequest($"An error occurred while retrieving the motorcycle model information: {ex.Message}");
+            }
+        }
+
+
     }
 }
