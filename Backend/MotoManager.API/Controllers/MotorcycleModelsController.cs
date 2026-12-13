@@ -7,7 +7,7 @@ namespace MotoManager.API.Controllers
     [ApiController]
     public class MotorcycleModelsController : ControllerBase
     {
-        [HttpGet("GetInfoForMainMotoModel",Name = "GetInfoForMainMotoModel")]
+        [HttpGet("GetInfoForMainMotoModel/{MotorcycleModelID:int}",Name = "GetInfoForMainMotoModel")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -50,6 +50,32 @@ namespace MotoManager.API.Controllers
                 return BadRequest($"An error occurred while retrieving the motorcycle model information: {ex.Message}");
             }
         }
+
+
+
+
+        [HttpGet("GetAllMotoModelForMainCard1ByCategoryName/{CategoryName}", Name = "GetAllMotoModelForMainCard1ByCategoryName")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> GetAllMotoModelForMainCard1ByCategoryName(string CategoryName)
+        {
+            try
+            {
+                var modelInfo = await BLL.MotorcycleModels.GetInfoFor_All_MainMotoModelByCategoryName(CategoryName);
+                if (modelInfo == null)
+                {
+                    return NotFound($"Motorcycle model  not found with {CategoryName}.");
+                }
+                return Ok(modelInfo);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception (ex) here if needed
+                return BadRequest($"An error occurred while retrieving the motorcycle model information: {ex.Message}");
+            }
+        }
+
 
 
     }

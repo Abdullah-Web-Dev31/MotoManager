@@ -89,6 +89,47 @@ namespace MotoManager.DAL
 
         }
 
+        public static async Task<List<MotorcycleModelCard1DTO>> GetInfoFor_All_MainMotoModelByCategoryName(string CategoryName)
+        {
+
+            List<MotorcycleModelCard1DTO> motoModel = new List<MotorcycleModelCard1DTO>();
+            try
+            {
+                using (SqlConnection conn = ConnectionSettings._GetConnection())
+                {
+                    using (SqlCommand cmd = new SqlCommand("[MotoModel_SP_GetInfoModelForAllByCategoryName_Card1]", conn))
+                    {
+                        cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                        await conn.OpenAsync();
+                        cmd.Parameters.AddWithValue("@CategoryName", CategoryName);
+                        using (SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                motoModel.Add(new MotorcycleModelCard1DTO(motorcycleModelID: reader.GetInt32(0),
+                                                                    brand: reader.GetString(1),
+                                                                    modelName: reader.GetString(2),
+                                                                    modelYear: reader.GetInt16(3),
+                                                                    categoryName: reader.GetString(4),
+                                                                    engineCapacityCC: reader.GetInt32(5),
+                                                                    basePrice: reader.GetDecimal(6),
+                                                                    isAvailable: reader.GetBoolean(7)));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception("An erro occurd while retriving info for All model", e);
+            }
+
+            return motoModel;
+
+        }
+
+
+
 
     }
 }
