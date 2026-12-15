@@ -12,8 +12,6 @@
 
   <ItemGroup>
     <Folder Include="DTOs\MotorcycleModelsdto\MotorcycleModelDetailsdto\" />
-    <Folder Include="DTOs\MotorcycleModelsdto\MotorcycleModelCreatedto\" />
-    <Folder Include="DTOs\MotorcycleModelsdto\MotorcycleModelUpdatedto\" />
   </ItemGroup>
 
 </Project>
