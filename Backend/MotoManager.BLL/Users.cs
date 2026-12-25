@@ -30,7 +30,10 @@ namespace MotoManager.BLL
         public AddUSerDashordDTO PersonInfoUpdate { get { return new AddUSerDashordDTO(this.UserID, base.FirstName, base.LastName, base.PhoneNumber); } }
 
 
-
+        public static async Task<UserLoginInfoDTO> LoginRequest(string UserInput)
+        {
+            return await UsersData.LoginRequest(UserInput);
+        }
 
         public int RoleID { get; set; } = 1;
 
