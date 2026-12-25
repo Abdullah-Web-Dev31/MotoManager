@@ -13,6 +13,48 @@ namespace MotoManager.DAL.DTOs
     {
 
 
+
+        public static async Task<UserLoginInfoDTO> LoginRequest(string UserInput)
+        {
+            UserLoginInfoDTO DTO = null;
+
+            try
+            {
+                using (SqlConnection Connection = ConnectionSettings._GetConnection())
+                {
+                    using (SqlCommand Command = new SqlCommand("Usr_SP_LoginRequest", Connection))
+                    {
+                        Command.CommandType = CommandType.StoredProcedure;
+
+                        Command.Parameters.AddWithValue("@UserInput", UserInput);
+
+                        await Connection.OpenAsync();
+
+                        using (SqlDataReader Reader = await Command.ExecuteReaderAsync())
+                        {
+                            if (await Reader.ReadAsync())
+                            {
+                                DTO = new UserLoginInfoDTO(
+                                    Reader.GetInt32(Reader.GetOrdinal("UserID")),
+                                    Reader.GetInt32(Reader.GetOrdinal("PersonID")),
+                                    Reader.GetString(Reader.GetOrdinal("UserName")),
+                                    Reader.GetString(Reader.GetOrdinal("RoleName")),
+                                    Reader.GetString(Reader.GetOrdinal("Email")),
+                                    Reader.GetString(Reader.GetOrdinal("PasswordHash"))
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+
+            return DTO;
+        }
+
         public static async Task<int> AddNewUserFromDashord(AddUSerDashordDTO userDTO)
         {
             try
