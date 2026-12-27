@@ -62,7 +62,7 @@ builder.Services.AddCors(option =>
     option.AddPolicy("MotoManagerApiCorsPolicy", policy =>
     {
         policy
-        .WithOrigins("https://localhost:7063", "http://localhost:5237"
+        .WithOrigins("https://localhost:7063", "http://localhost:5173"
 
             ).AllowAnyHeader().AllowAnyMethod();
     });

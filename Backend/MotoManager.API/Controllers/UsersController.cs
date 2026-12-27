@@ -46,7 +46,7 @@ namespace MotoManager.API.Controllers
             if (user == null) return NotFound($"Not found any any user with {PersonID} in this content");
             return Ok(user);
         }
-
+         
         /*
       this template contain info about user the retrive {UserID,FullName,UserName,PhoneNumber,Email}By Username 
       */

@@ -1,9 +1,9 @@
 ﻿export class LoginRequest {
   UserInput: string;
-  Password: string;
+  PasswordHash: string;
   constructor(userInput: string, password: string) {
     this.UserInput = userInput;
-    this.Password = password;
+    this.PasswordHash = password;
   }
 }
 
