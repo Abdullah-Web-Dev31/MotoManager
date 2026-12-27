@@ -1,0 +1,34 @@
+.Comtainer-login {
+  width: 90%;
+  height: 50px;
+  border: 1px solid #555;
+  border-radius: 9px;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+i.fa-user,
+i.fa-lock,
+i.fa-eye-slash,
+i.fa-eye {
+  font-size: 20px;
+  text-align: center;
+  width: 60px;
+  color: orange;
+}
+
+.Comtainer-login input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: white;
+
+  font-size: 18;
+}
+
+.Comtainer-login .password-toggle {
+  cursor: pointer;
+}
