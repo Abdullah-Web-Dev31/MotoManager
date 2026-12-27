@@ -1,22 +1,42 @@
-import "../../../assets/Icons/css/all.css";
+﻿import "../../../assets/Icons/css/all.css";
 import "./TextInput.css";
 import { useState } from "react";
 
-function ContainerForUsernameOrEmail() {
+function ContainerForUsernameOrEmail(props: {
+  userInput: string;
+  C_HandleInputChane: (value: string) => void;
+}) {
   return (
     <div className="Comtainer-login">
       <i className="fa-solid fa-user"></i>
-      <input type="text" placeholder="Username or Email" />
+      <input
+        onChange={(e) => {
+          props.C_HandleInputChane(e.target.value.trim());
+        }}
+        value={props.userInput}
+        type="text"
+        placeholder="Username or Email"
+      />
     </div>
   );
 }
 
-function ContainerForPassword() {
+function ContainerForPassword(prop: {
+  password: string;
+  C_HandlePasswordChane: (value: string) => void;
+}) {
   const [showPassword, SetShowPassword] = useState(false);
   return (
     <div className="Comtainer-login">
       <i className="fa-solid fa-lock"></i>
-      <input type={showPassword ? "text" : "password"} placeholder="Password" />
+      <input
+        value={prop.password}
+        onChange={(e) => {
+          prop.C_HandlePasswordChane(e.target.value.trim());
+        }}
+        type={showPassword ? "text" : "password"}
+        placeholder="Password"
+      />
       <i
         className={`password-toggle fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`}
         onClick={() => SetShowPassword(!showPassword)}
@@ -25,7 +45,12 @@ function ContainerForPassword() {
   );
 }
 
-function ContainerForLogin() {
+function ContainerForLogin(Prop: {
+  inputUser: string;
+  HandleInputChane: (value: string) => void;
+  Password: string;
+  HandlePasswordChane: (value: string) => void;
+}) {
   return (
     <div
       style={{
@@ -37,8 +62,14 @@ function ContainerForLogin() {
         gap: "12px",
       }}
     >
-      <ContainerForUsernameOrEmail />
-      <ContainerForPassword />
+      <ContainerForUsernameOrEmail
+        userInput={Prop.inputUser}
+        C_HandleInputChane={Prop.HandleInputChane}
+      />
+      <ContainerForPassword
+        password={Prop.Password}
+        C_HandlePasswordChane={Prop.HandlePasswordChane}
+      />
     </div>
   );
 }
